@@ -1,0 +1,84 @@
+{
+  "brand": {
+    "shortMark": "RL",
+    "name": "Rex Lights",
+    "tagline": "Luxury Lights Collections",
+    "established": "1985",
+    "location": "Troop Bazar, Koti, Hyderabad, Telangana 500001",
+    "phone": "+91 90522 20536",
+    "whatsappNumber": "919052220536",
+    "instagramUrl": "https://www.instagram.com/rex_lights/",
+    "instagramHandle": "@rex_lights",
+    "googleProfileUrl": "https://www.google.com/search?kgmid=/g/11ypbf810y&hl=en-IN&q=Rex+Lights",
+    "siteUrl": "https://rexlights.in"
+  },
+  "hero": {
+    "wordLeft": "PREMIUM",
+    "wordRight": "LUXURY",
+    "wordCenter": "LIGHTS",
+    "productBlurb": "COLLECTION",
+    "onlyWord": "ONLY",
+    "atWord": "AT",
+    "aboutHeading": "About Us",
+    "aboutBlurb": "Located in Troop Bazar, Koti, Rex Lights blends four decades of wholesale electrical expertise with contemporary designer lighting for architects, builders, and homeowners.",
+    "ctaLabel": "Explore Products",
+    "stats": [
+      { "value": "1K+", "label": "More than products" },
+      { "value": "14+", "label": "Product categories" },
+      { "value": "20K+", "label": "Happy customers" }
+    ],
+    "images": {
+      "pendants": "/images/hero-chandelier.jpg",
+      "cageLamp": "/images/hero-orb-chandelier.jpg",
+      "edisonBulb": "/images/hero-branch-pendant.jpg",
+      "tripodLamp": "/images/hero-shaded-chandelier.jpg",
+      "domeLamp": "/images/hero-blue-glass-chandelier.jpg"
+    }
+  },
+  "cosmicAbout": {
+    "line1Before": "When it c",
+    "line1After": "mes to",
+    "line2": "lighting design,",
+    "line3": "the sky’s the limit...",
+    "introLabel": "INTRO",
+    "title": "About",
+    "story": "Bringing even the most ambitious vision to light, Rex Lights has enormous passion for curating extraordinary lighting solutions—to craft unforgettable interiors with bespoke chandeliers, architectural LEDs, and precision electricals.",
+    "chandelierImage": "https://images.unsplash.com/photo-1543198126-a8ad8e47fb22?auto=format&fit=crop&w=800&q=80",
+    "artisanImage": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80"
+  },
+  "mediaShowcase": {
+    "label": "SHOWROOM & MOTION",
+    "title": "Lighting in Motion",
+    "subtitle": "Experience warm ambient transitions, architectural beam angles, and live showroom installations.",
+    "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-warm-light-bulbs-hanging-from-the-ceiling-41612-large.mp4",
+    "videoPoster": "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1200&q=80",
+    "youtubeEmbedId": "dQw4w9WgXcQ",
+    "youtubeTitle": "Rex Lights Showroom & Architectural Lighting Tour"
+  },
+  "brands": [
+    "Havells",
+    "Legrand",
+    "Crompton",
+    "Wipro",
+    "Anchor",
+    "Orient",
+    "Goldmedal"
+  ],
+  "highlights": [
+    {
+      "num": "01",
+      "title": "Wholesale & Retail",
+      "description": "Direct Troop Bazar pricing for individual homeowners, interior designers, and bulk commercial contractors."
+    },
+    {
+      "num": "02",
+      "title": "40+ Years Legacy",
+      "description": "Serving Hyderabad since 1985 with genuine warranties, reliable stock, and expert fixture guidance."
+    },
+    {
+      "num": "03",
+      "title": "Instant WhatsApp Quotes",
+      "description": "Share your room dimensions or BOQ list and receive curated fixture options and pricing directly on WhatsApp."
+    }
+  ]
+}
