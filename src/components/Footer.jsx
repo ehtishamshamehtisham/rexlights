@@ -90,6 +90,10 @@ export default function Footer() {
         </span>
         <span>Troop Bazar, Koti, Hyderabad</span>
       </div>
+
+      <div className="rex-footer-giant-wordmark" aria-hidden="true">
+        RexLights
+      </div>
     </footer>
   );
 }

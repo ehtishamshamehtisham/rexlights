@@ -42,11 +42,6 @@ const GALLERY_ITEMS = [
     src: '/images/cat-premium-fans.jpg',
     title: 'Designer Ceiling Fan',
     tag: 'Premium Fans'
-  },
-  {
-    src: '/images/cat-switches-modular.jpg',
-    title: 'Modular & Smart Switches',
-    tag: 'Switches & Modular'
   }
 ];
 

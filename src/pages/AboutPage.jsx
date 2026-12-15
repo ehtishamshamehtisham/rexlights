@@ -82,7 +82,7 @@ export default function AboutPage() {
               <h3 style={{ color: '#191716', marginTop: '0.35rem' }}>Rex Lights Leadership</h3>
               <p style={{ color: '#5e554e', marginBottom: 0 }}>
                 40+ years of trusted lighting &amp; electrical expertise at Troop Bazar,
-                Hyderabad. *(Owner photo &amp; bio ready to be added here.)*
+                Hyderabad.
               </p>
             </div>
           </div>

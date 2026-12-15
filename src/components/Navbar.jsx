@@ -1,103 +1,238 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
 
 export default function Navbar() {
-  const { content } = useSiteContent();
+  const { products } = useSiteContent();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [navSearch, setNavSearch] = useState('');
   const navigate = useNavigate();
 
-  const closeMobile = () => setMobileOpen(false);
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setMobileProductsOpen(false);
+  };
+  const closeSearch = () => setSearchOpen(false);
+
+  const searchMatches = useMemo(() => {
+    const q = navSearch.trim().toLowerCase();
+    if (!q) return [];
+    return products
+      .filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.categoryLabel.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.spec.toLowerCase().includes(q)
+      )
+      .slice(0, 6);
+  }, [products, navSearch]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const q = navSearch.trim();
+    setSearchOpen(false);
     closeMobile();
     navigate(q ? `/products?q=${encodeURIComponent(q)}` : '/products');
   };
 
   return (
-    <header className="site-header" id="top">
-      <div className="nav-inner">
-        <Link
-          to="/"
-          className="brand-logo"
-          aria-label={`${content.brand.name} Home`}
-          style={{ display: 'inline-flex', alignItems: 'center' }}
-        >
-          <img
-            src="/images/rex-lights-logo.png"
-            alt="Rex Lights Wholesale"
-            style={{ height: '42px', width: 'auto', objectFit: 'contain' }}
-          />
-        </Link>
-
-        <nav className="nav-links" aria-label="Primary Navigation">
-          <NavLink to="/" end>
-            Home
-          </NavLink>
-          <NavLink to="/products">Product</NavLink>
-          <NavLink to="/gallery">Gallery</NavLink>
-          <NavLink to="/about">About us</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
-        </nav>
-
-        <div className="nav-actions">
-          <form className="nav-search-form" onSubmit={handleSearchSubmit} role="search">
-            <input
-              type="search"
-              className="nav-search-input"
-              placeholder="Search lights..."
-              value={navSearch}
-              onChange={(e) => setNavSearch(e.target.value)}
-              aria-label="Search lighting products"
-            />
-          </form>
-          <button
-            className={`mobile-menu-btn ${mobileOpen ? 'is-open' : ''}`}
-            type="button"
-            aria-label={mobileOpen ? 'Close Menu' : 'Toggle Menu'}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((prev) => !prev)}
-          >
-            <span />
-            <span />
-          </button>
+    <header className="rex-header" id="top">
+      {/* Top Utility Bar */}
+      <div className="rex-topbar">
+        <div className="rex-topbar-inner">
+          <span className="rex-topbar-loc">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Troop Bazar, Hyderabad
+          </span>
+          <span>Mon – Sat · 10:30 AM – 8:30 PM</span>
         </div>
       </div>
 
+      {/* Main Dark Navy Navigation Bar */}
+      <div className="rex-navbar">
+        <div className="rex-navbar-inner">
+          <Link to="/" className="rex-wordmark" aria-label="Rex Lights Home">
+            <img
+              src="/images/rex-lights-logo.png"
+              alt="Rex Lights Wholesale"
+              className="rex-navbar-logo"
+            />
+          </Link>
+
+          <nav className="rex-nav-links" aria-label="Primary Navigation">
+            <NavLink to="/" end>HOME</NavLink>
+            <div className="rex-nav-dropdown">
+              <NavLink to="/products" className="rex-dropdown-trigger">
+                CATEGORY ▾
+              </NavLink>
+              <div className="rex-dropdown-menu" role="menu">
+                <span className="rex-dropdown-label">Shop by Category</span>
+                <NavLink to="/catalog/luxury-chandeliers">Luxury Chandeliers</NavLink>
+                <NavLink to="/catalog/decorative-lights">Decorative Lights</NavLink>
+                <NavLink to="/products?q=Wall+Sconce">Wall Sconces</NavLink>
+                <NavLink to="/products?q=Pendant">Pendant Lights</NavLink>
+                <NavLink to="/catalog/architectural-led">Architectural &amp; LED</NavLink>
+                <NavLink to="/products?q=Spotlight">Track &amp; Spotlights</NavLink>
+                <NavLink to="/catalog/outdoor-commercial">Outdoor &amp; Commercial</NavLink>
+                <NavLink to="/catalog/premium-fans">Premium Fans</NavLink>
+                <NavLink to="/catalog/switches-modular">Switches &amp; Modular</NavLink>
+                <NavLink to="/products" className="rex-dropdown-all">
+                  All Products →
+                </NavLink>
+              </div>
+            </div>
+            <NavLink to="/about">ABOUT</NavLink>
+            <NavLink to="/gallery">GALLERY</NavLink>
+            <NavLink to="/contact">CONTACT</NavLink>
+          </nav>
+
+          <div className="rex-nav-right">
+            <button
+              type="button"
+              className="rex-search-btn"
+              aria-label="Search"
+              aria-expanded={searchOpen}
+              onClick={() => {
+                setSearchOpen((prev) => !prev);
+                setMobileOpen(false);
+              }}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </button>
+            <button
+              className={`mobile-menu-btn ${mobileOpen ? 'is-open' : ''}`}
+              type="button"
+              aria-label={mobileOpen ? 'Close Menu' : 'Toggle Menu'}
+              aria-expanded={mobileOpen}
+              onClick={() => {
+                setMobileOpen((prev) => !prev);
+                setSearchOpen(false);
+              }}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {searchOpen && (
+        <div className="rex-search-panel">
+          <div className="rex-search-panel-inner">
+            <form className="rex-search-panel-form" onSubmit={handleSearchSubmit} role="search">
+              <input
+                type="search"
+                placeholder="Search chandeliers, wall sconces, fans, COB lights..."
+                value={navSearch}
+                onChange={(e) => setNavSearch(e.target.value)}
+                autoFocus
+                aria-label="Search lighting products"
+              />
+              <button type="submit" className="rex-search-submit-btn">
+                Search
+              </button>
+              <button
+                type="button"
+                className="rex-search-close-btn"
+                aria-label="Close search"
+                onClick={closeSearch}
+              >
+                ×
+              </button>
+            </form>
+
+            {searchMatches.length > 0 && (
+              <div className="rex-search-results">
+                {searchMatches.map((item) => (
+                  <Link
+                    key={item.slug}
+                    to={`/products/${item.slug}`}
+                    className="rex-search-result-item"
+                    onClick={closeSearch}
+                  >
+                    <img src={item.image} alt={item.name} />
+                    <div>
+                      <strong>{item.name}</strong>
+                      <span>{item.categoryLabel} · {item.brand}</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Drawer */}
       <div className={`mobile-drawer ${mobileOpen ? 'open' : ''}`}>
         <form className="mobile-search-form" onSubmit={handleSearchSubmit} role="search">
           <input
             type="search"
             className="nav-search-input"
-            placeholder="Search lights, chandeliers, fans..."
+            placeholder="Search lights..."
             value={navSearch}
             onChange={(e) => setNavSearch(e.target.value)}
             aria-label="Search lighting products"
           />
         </form>
-
         <nav className="mobile-nav-list" aria-label="Mobile Navigation">
           <NavLink to="/" end onClick={closeMobile}>
             <span className="m-num">01</span>
             <span>Home</span>
             <span className="m-arrow">→</span>
           </NavLink>
-          <NavLink to="/products" onClick={closeMobile}>
-            <span className="m-num">02</span>
-            <span>Product</span>
+          <div className="mobile-nav-group">
+            <div className="mobile-nav-group-row">
+              <NavLink to="/products" onClick={closeMobile} className="mobile-nav-group-link">
+                <span className="m-num">02</span>
+                <span>Category</span>
+              </NavLink>
+              <button
+                type="button"
+                className={`mobile-accordion-btn ${mobileProductsOpen ? 'is-open' : ''}`}
+                aria-label="Toggle Products categories"
+                aria-expanded={mobileProductsOpen}
+                onClick={() => setMobileProductsOpen((prev) => !prev)}
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+            </div>
+            {mobileProductsOpen && (
+              <div className="mobile-subnav">
+                <NavLink to="/catalog/luxury-chandeliers" onClick={closeMobile}>Luxury Chandeliers</NavLink>
+                <NavLink to="/catalog/decorative-lights" onClick={closeMobile}>Decorative Lights</NavLink>
+                <NavLink to="/products?q=Wall+Sconce" onClick={closeMobile}>Wall Sconces</NavLink>
+                <NavLink to="/products?q=Pendant" onClick={closeMobile}>Pendant Lights</NavLink>
+                <NavLink to="/catalog/architectural-led" onClick={closeMobile}>Architectural &amp; LED</NavLink>
+                <NavLink to="/products?q=Spotlight" onClick={closeMobile}>Track &amp; Spotlights</NavLink>
+                <NavLink to="/catalog/outdoor-commercial" onClick={closeMobile}>Outdoor &amp; Commercial</NavLink>
+                <NavLink to="/catalog/premium-fans" onClick={closeMobile}>Premium Fans</NavLink>
+                <NavLink to="/catalog/switches-modular" onClick={closeMobile}>Switches &amp; Modular</NavLink>
+                <NavLink to="/products" onClick={closeMobile} className="mobile-subnav-all">
+                  All Products →
+                </NavLink>
+              </div>
+            )}
+          </div>
+          <NavLink to="/about" onClick={closeMobile}>
+            <span className="m-num">03</span>
+            <span>About</span>
             <span className="m-arrow">→</span>
           </NavLink>
           <NavLink to="/gallery" onClick={closeMobile}>
-            <span className="m-num">03</span>
-            <span>Gallery</span>
-            <span className="m-arrow">→</span>
-          </NavLink>
-          <NavLink to="/about" onClick={closeMobile}>
             <span className="m-num">04</span>
-            <span>About us</span>
+            <span>Gallery</span>
             <span className="m-arrow">→</span>
           </NavLink>
           <NavLink to="/contact" onClick={closeMobile}>
@@ -106,66 +241,6 @@ export default function Navbar() {
             <span className="m-arrow">→</span>
           </NavLink>
         </nav>
-
-        <div className="mobile-drawer-footer">
-          <p>{content.brand.location}</p>
-          <div className="mobile-icon-row">
-            <a
-              href={content.brand.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="m-icon-btn"
-              aria-label="Instagram"
-              style={{
-                background: 'linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
-                border: 'none',
-                color: '#ffffff'
-              }}
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.1">
-                <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" ry="5.5" />
-                <circle cx="12" cy="12" r="4.2" />
-                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
-            <a
-              href="https://www.facebook.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="m-icon-btn"
-              aria-label="Facebook"
-              style={{ background: '#1877F2', border: 'none', color: '#ffffff' }}
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-              </svg>
-            </a>
-            <a
-              href={`https://wa.me/${content.brand.whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="m-icon-btn"
-              aria-label="WhatsApp"
-              style={{ background: '#25D366', border: 'none', color: '#ffffff' }}
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 0 0-8.54 15.2L2 22l4.93-1.29A10 10 0 1 0 12 2z" />
-              </svg>
-            </a>
-            <a
-              href="https://maps.app.goo.gl/imECEbCyUfWWj43V6"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="m-icon-btn"
-              aria-label="Location"
-              style={{ background: '#EA4335', border: 'none', color: '#ffffff' }}
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
-              </svg>
-            </a>
-          </div>
-        </div>
       </div>
     </header>
   );

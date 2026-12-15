@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { Theme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -33,8 +35,7 @@ function ScrollManager() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const lenis = new Lenis({
-      autoRaf: true,
-      lerp: 0.07,
+      lerp: 0.08,
       smoothWheel: true,
       syncTouch: true,
       wheelMultiplier: 1,
@@ -42,6 +43,12 @@ function ScrollManager() {
     });
 
     lenis.on('scroll', ScrollTrigger.update);
+
+    const updateLenis = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
 
     const onAnchorClick = (e) => {
       const anchor = e.target.closest('a[href^="#"]');
@@ -58,6 +65,7 @@ function ScrollManager() {
     document.addEventListener('click', onAnchorClick);
 
     return () => {
+      gsap.ticker.remove(updateLenis);
       document.removeEventListener('click', onAnchorClick);
       lenis.destroy();
     };
@@ -68,44 +76,46 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <SiteContentProvider>
-      <ScrollManager />
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/products" element={<CatalogPage mode="products" />} />
-        <Route path="/products/:slug" element={<CatalogPage mode="product" />} />
-        <Route path="/catalog" element={<CatalogPage mode="catalog" />} />
-        <Route path="/catalog/:category" element={<CatalogPage mode="catalog" />} />
-        <Route path="/rooms/:slug" element={<RoomPage />} />
-        <Route path="/solutions/:slug" element={<SolutionPage />} />
-        <Route
-          path="/brands/lighting"
-          element={<BrandDirectoryPage division="lighting" />}
-        />
-        <Route
-          path="/brands/electrical"
-          element={<BrandDirectoryPage division="electrical" />}
-        />
-        <Route
-          path="/brands/lighting/:slug"
-          element={<BrandDetailPage division="lighting" />}
-        />
-        <Route
-          path="/brands/electrical/:slug"
-          element={<BrandDetailPage division="electrical" />}
-        />
-        <Route path="/inspiration" element={<HomePage />} />
-        <Route path="/gallery" element={<GalleryPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="*" element={<HomePage />} />
-      </Routes>
-      <Footer />
-      <InquiryModal />
-      <ProductQuickViewModal />
-      <SavedListDrawer />
-      <AiChatbot />
-    </SiteContentProvider>
+    <Theme theme={neutralTheme}>
+      <SiteContentProvider>
+        <ScrollManager />
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products" element={<CatalogPage mode="products" />} />
+          <Route path="/products/:slug" element={<CatalogPage mode="product" />} />
+          <Route path="/catalog" element={<CatalogPage mode="catalog" />} />
+          <Route path="/catalog/:category" element={<CatalogPage mode="catalog" />} />
+          <Route path="/rooms/:slug" element={<RoomPage />} />
+          <Route path="/solutions/:slug" element={<SolutionPage />} />
+          <Route
+            path="/brands/lighting"
+            element={<BrandDirectoryPage division="lighting" />}
+          />
+          <Route
+            path="/brands/electrical"
+            element={<BrandDirectoryPage division="electrical" />}
+          />
+          <Route
+            path="/brands/lighting/:slug"
+            element={<BrandDetailPage division="lighting" />}
+          />
+          <Route
+            path="/brands/electrical/:slug"
+            element={<BrandDetailPage division="electrical" />}
+          />
+          <Route path="/inspiration" element={<HomePage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<HomePage />} />
+        </Routes>
+        <Footer />
+        <InquiryModal />
+        <ProductQuickViewModal />
+        <SavedListDrawer />
+        <AiChatbot />
+      </SiteContentProvider>
+    </Theme>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
 
 export default function InquiryModal() {
@@ -109,9 +110,9 @@ export default function InquiryModal() {
               onChange={(e) => setNotes(e.target.value)}
             />
           </div>
-          <button type="submit" className="btn-submit">
+          <Button type="submit" variant="primary" className="btn-submit">
             Continue to WhatsApp
-          </button>
+          </Button>
         </form>
       </div>
     </div>
