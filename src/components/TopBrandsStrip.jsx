@@ -1,22 +1,16 @@
 import React from 'react';
 
 const BRAND_ITEMS = [
-  { name: 'Anchor', short: 'A', bg: '#FFFFFF', color: '#D71920', image: '/images/brands/anchor.png' },
-  { name: 'Goldmedal', short: 'GM', bg: '#FFFFFF', color: '#191716', image: '/images/brands/goldmedal.png' },
-  { name: 'GM Modular', short: 'GM', bg: '#FFFFFF', color: '#D71920', image: '/images/brands/gm.png' },
-  { name: 'Penta', short: 'P', bg: '#FFFFFF', color: '#111111', image: '/images/brands/penta.png' },
-  { name: 'Havells', short: 'H', bg: '#FFFFFF', color: '#D71920', image: '/images/brands/havells.png' },
-  { name: 'Atomberg', short: 'a', bg: '#FFFFFF', color: '#111111', image: '/images/brands/atomberg.png' },
-  { name: 'Crompton', short: 'C', bg: '#FFFFFF', color: '#005596', image: '/images/brands/crompton.png' },
   { name: 'Orient', short: 'O', bg: '#F36F21', color: '#FFFFFF', image: '/images/brands/orient.png' },
-  { name: 'Usha', short: 'U', bg: '#FFFFFF', color: '#D71920', image: '/images/brands/usha.png' },
-  { name: 'Luminous', short: 'L', bg: '#FFFFFF', color: '#0055A5', image: '/images/brands/luminous.png' },
-  { name: 'Wipro', short: 'W', bg: '#FFFFFF', color: '#2E3192', image: '/images/brands/wipro.png' },
-  { name: 'V-Guard', short: 'VG', bg: '#FFFFFF', color: '#C89B2B', image: '/images/brands/vguard.png' },
-  { name: 'Unichef', short: 'UC', bg: '#FFFFFF', color: '#E31E24', image: '/images/brands/unichef.png' },
-  { name: 'Eleenova', short: 'E', bg: '#FFFFFF', color: '#004A99', image: '/images/brands/eleenova.png' },
-  { name: 'Philips', short: 'P', bg: '#FFFFFF', color: '#0066CC', image: '/images/brands/philips.png' },
-  { name: 'Prestige', short: 'Pr', bg: '#FFFFFF', color: '#E31E24', image: '/images/brands/prestige.png' }
+  { name: 'Legrand', short: 'L', bg: '#FFFFFF', color: '#E31E24', image: '/images/brands/legrand.png' },
+  { name: 'GM Modular', short: 'GM', bg: '#D71920', color: '#FFFFFF', image: '/images/brands/gm.png' },
+  { name: 'Wipro', short: 'W', bg: '#FFFFFF', color: '#2E3192', image: '/images/brands/wipro.jpg' },
+  { name: 'Anchor', short: 'A', bg: '#FFFFFF', color: '#D71920', image: '/images/brands/anchor.avif' },
+  { name: 'Goldmedal', short: 'GM', bg: '#D71920', color: '#FFFFFF', image: '/images/brands/goldmedal.jpg' },
+  { name: 'Crompton', short: 'C', bg: '#FFFFFF', color: '#005596', image: '/images/brands/crompton.png' },
+  { name: 'Luminous', short: 'L', bg: '#1D3589', color: '#FFFFFF', image: '/images/brands/luminous.jpg' },
+  { name: 'L & T', short: 'LT', bg: '#004B87', color: '#FFFFFF', image: '/images/brands/lt.png' },
+  { name: 'Finolex', short: 'F', bg: '#FFFFFF', color: '#008FD5', image: '/images/brands/finolex.jpg' }
 ];
 
 export default function TopBrandsStrip() {

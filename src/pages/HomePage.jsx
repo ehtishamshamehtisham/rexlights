@@ -31,11 +31,13 @@ const HERO_VIDEOS_DESKTOP = [
 ];
 
 const HERO_VIDEOS_MOBILE = [
-  { src: '/videos/Video Project m1.mp4', label: 'Mobile Showcase 1' },
-  { src: '/videos/Video Project m2.mp4', label: 'Mobile Showcase 2' },
-  { src: '/videos/Video Project m3.mp4', label: 'Mobile Showcase 3' },
-  { src: '/videos/Video Project m4.mp4', label: 'Mobile Showcase 4' },
-  { src: '/videos/Video Project m5.mp4', label: 'Mobile Showcase 5' }
+  { src: '/videos/mobile-hero-1.mp4', label: 'Mobile Showcase 1' },
+  { src: '/videos/Video Project m1.mp4', label: 'Mobile Showcase 2' },
+  { src: '/videos/Video Project m2.mp4', label: 'Mobile Showcase 3' },
+  { src: '/videos/Video Project m3.mp4', label: 'Mobile Showcase 4' },
+  { src: '/videos/Video Project m4.mp4', label: 'Mobile Showcase 5' },
+  { src: '/videos/Video Project m5.mp4', label: 'Mobile Showcase 6' },
+  { src: '/videos/mobile-hero-2.mp4', label: 'Mobile Showcase 7' }
 ];
 
 const SHOP_CATEGORIES = [

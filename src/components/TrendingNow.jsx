@@ -11,9 +11,14 @@ export default function TrendingNow({
   const { products } = useSiteContent();
   const trackRef = useRef(null);
 
-  const items = gridMode
-    ? (reverse ? [...products].reverse() : products).slice(0, 8)
-    : (reverse ? [...products].reverse() : products).slice(0, 10);
+  const trendingSlugs = new Set(products.slice(0, 10).map((p) => p.slug));
+  const orderedProducts = reverse
+    ? [...products]
+        .filter((p) => !trendingSlugs.has(p.slug))
+        .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+    : products;
+
+  const items = gridMode ? orderedProducts.slice(0, 8) : orderedProducts.slice(0, 10);
 
   const scrollByCards = (direction) => {
     if (!trackRef.current) return;

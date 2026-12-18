@@ -40,21 +40,7 @@ export default function Navbar() {
 
   return (
     <header className="rex-header" id="top">
-      {/* Top Utility Bar */}
-      <div className="rex-topbar">
-        <div className="rex-topbar-inner">
-          <span className="rex-topbar-loc">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            Troop Bazar, Hyderabad
-          </span>
-          <span>Mon – Sat · 10:30 AM – 8:30 PM</span>
-        </div>
-      </div>
-
-      {/* Main Dark Navy Navigation Bar */}
+      {/* Main Navigation Bar */}
       <div className="rex-navbar">
         <div className="rex-navbar-inner">
           <Link to="/" className="rex-wordmark" aria-label="Rex Lights Home">

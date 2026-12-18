@@ -1074,6 +1074,66 @@ export const PRODUCTS = [
     imageSmall: '/images/graphite-modular-switch-socket.png'
   },
   {
+    slug: 'champagne-gold-glass-touch-switch',
+    name: 'Champagne Gold Glass Touch Switch',
+    category: 'switches-modular',
+    categoryLabel: 'Switches & Modular',
+    brand: 'GM Modular',
+    spaces: ['living-room-lighting', 'bedroom-lighting'],
+    spec: '4-Module Capacitive Touch · Tempered Glass',
+    popularity: 94,
+    isNew: true,
+    description:
+      'Ultra-slim champagne gold tempered-glass 4-gang touch switch with subtle LED backlit indicators and feather-light capacitive response.',
+    image: '/images/champagne-gold-glass-touch-switch.jpg',
+    imageSmall: '/images/champagne-gold-glass-touch-switch.jpg'
+  },
+  {
+    slug: 'matte-black-dimmer-usb-switch-plate',
+    name: 'Matte Black Dimmer & USB-C Switch Plate',
+    category: 'switches-modular',
+    categoryLabel: 'Switches & Modular',
+    brand: 'Goldmedal',
+    spaces: ['bedroom-lighting', 'commercial-lighting'],
+    spec: '6-Module Plate · Rotary Dimmer + Fast USB-C',
+    popularity: 91,
+    isNew: true,
+    description:
+      'Architectural matte-black 6-module bedside & desk plate combining a smooth rotary LED dimmer, 20W USB-C charger, and 16A power socket.',
+    image: '/images/matte-black-dimmer-usb-switch-plate.jpg',
+    imageSmall: '/images/matte-black-dimmer-usb-switch-plate.jpg'
+  },
+  {
+    slug: 'ivory-pearl-modular-switch-6m',
+    name: 'Ivory Pearl 6-Module Switch & Socket',
+    category: 'switches-modular',
+    categoryLabel: 'Switches & Modular',
+    brand: 'Anchor',
+    spaces: ['living-room-lighting', 'bedroom-lighting'],
+    spec: '6-Module Polycarbonate · Soft-Click Rockers',
+    popularity: 89,
+    isNew: false,
+    description:
+      'Flame-retardant ivory pearl 6-module plate engineered with silent soft-click rockers, child-safe shuttered sockets, and concealed metal-box fit.',
+    image: '/images/ivory-pearl-modular-switch-6m.jpg',
+    imageSmall: '/images/ivory-pearl-modular-switch-6m.jpg'
+  },
+  {
+    slug: 'smart-wifi-scene-controller-switch',
+    name: 'Smart Wi-Fi 4-Gang Scene Controller',
+    category: 'switches-modular',
+    categoryLabel: 'Switches & Modular',
+    brand: 'Havells',
+    spaces: ['living-room-lighting', 'commercial-lighting'],
+    spec: 'App & Voice Control · Alexa & Google Ready',
+    popularity: 95,
+    isNew: true,
+    description:
+      'Wi-Fi enabled 4-gang smart switch with instant scene presets, scheduling, and voice assistant integration—fits standard Indian modular boxes.',
+    image: '/images/smart-wifi-scene-controller-switch.jpg',
+    imageSmall: '/images/smart-wifi-scene-controller-switch.jpg'
+  },
+  {
     slug: 'hexastyle-led-downlight',
     name: 'Hexastyle LED Downlight',
     category: 'architectural-led',

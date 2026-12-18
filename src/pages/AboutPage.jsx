@@ -57,29 +57,17 @@ export default function AboutPage() {
                 boxShadow: 'var(--shadow-light-card)'
               }}
             >
-              <div
-                style={{
-                  width: '120px',
-                  height: '120px',
-                  borderRadius: '50%',
-                  margin: '0 auto 1.25rem',
-                  background: '#f9f7f4',
-                  border: '2px solid #d9ad55',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.8rem',
-                  fontWeight: '700',
-                  color: '#b26334'
-                }}
-              >
-                RL
+              <div className="rex-founder-avatar">
+                <img
+                  src="/images/founder-quader-siddiqui.jpg"
+                  alt="M.A. Quader Siddiqui — Founder & Direction, Rex Lights"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
+                />
               </div>
               <span className="micro-label" style={{ color: '#8c5a3c' }}>
-                FOUNDER &amp; PROPRIETOR
+                FOUNDER &amp; DIRECTION
               </span>
-              <h3 style={{ color: '#191716', marginTop: '0.35rem' }}>Rex Lights Leadership</h3>
+              <h3 style={{ color: '#191716', marginTop: '0.35rem' }}>M.A. Quader Siddiqui</h3>
               <p style={{ color: '#5e554e', marginBottom: 0 }}>
                 40+ years of trusted lighting &amp; electrical expertise at Troop Bazar,
                 Hyderabad.
