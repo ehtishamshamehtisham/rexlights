@@ -6697,6 +6697,40 @@ button {
   }
 }
 
+/* Pure Image Masonry Gallery (natural dimensions) */
+.rex-masonry-gallery {
+  column-count: 3;
+  column-gap: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.rex-masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.15rem;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(166, 119, 37, 0.16);
+}
+
+.rex-masonry-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .rex-masonry-gallery {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .rex-masonry-gallery {
+    column-count: 1;
+  }
+}
+
 /* Product Detail: Full-Width Use-Case & Customer Reviews */
 .rex-product-usecase-section {
   margin: 2.75rem 0;
@@ -7117,6 +7151,40 @@ button {
     width: 132px;
     height: 132px;
     border-radius: 50%;
+  }
+}
+
+/* Pure Image Masonry Gallery (natural dimensions) */
+.rex-masonry-gallery {
+  column-count: 3;
+  column-gap: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.rex-masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.15rem;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(166, 119, 37, 0.16);
+}
+
+.rex-masonry-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .rex-masonry-gallery {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .rex-masonry-gallery {
+    column-count: 1;
   }
 }
 
